@@ -1,0 +1,79 @@
+menu "Toy Tank"
+
+    menu "Wi-Fi access point"
+        config TANK_WIFI_SSID
+            string "Network name (SSID)"
+            default "ToyTank"
+
+        config TANK_WIFI_PASSWORD
+            string "Password (at least 8 characters, or empty for an open network)"
+            default "toytank123"
+
+        config TANK_WIFI_CHANNEL
+            int "Channel"
+            range 1 11
+            default 6
+
+        config TANK_WIFI_TX_DBM
+            int "Transmit power (dBm)"
+            range 2 20
+            default 15
+            help
+                Lower values reduce battery current peaks.
+    endmenu
+
+    menu "Pins"
+        comment "XIAO ESP32C6: GPIO3 and GPIO14 are taken by its antenna switch"
+
+        config TANK_PIN_LEFT_IN1
+            int "Left motor IN1 (DRV8833 IN1/AIN1)"
+            default 0
+        config TANK_PIN_LEFT_IN2
+            int "Left motor IN2 (DRV8833 IN2/AIN2)"
+            default 1
+        config TANK_PIN_RIGHT_IN1
+            int "Right motor IN1 (DRV8833 IN3/BIN1)"
+            default 2
+        config TANK_PIN_RIGHT_IN2
+            int "Right motor IN2 (DRV8833 IN4/BIN2)"
+            default 21
+        config TANK_PIN_I2S_BCLK
+            int "Speaker amplifier BCLK"
+            default 22
+        config TANK_PIN_I2S_LRC
+            int "Speaker amplifier LRC"
+            default 23
+        config TANK_PIN_I2S_DIN
+            int "Speaker amplifier DIN"
+            default 18
+        config TANK_PIN_LIGHTS
+            int "Headlight LEDs"
+            default 20
+    endmenu
+
+    menu "Motors"
+        config TANK_LEFT_REVERSED
+            bool "Reverse left motor"
+            default n
+        config TANK_RIGHT_REVERSED
+            bool "Reverse right motor"
+            default n
+        config TANK_MOTOR_MIN_DUTY
+            int "Minimum duty (%)"
+            range 0 80
+            default 30
+            help
+                Duty at which the tracks just start to turn. The slider range is
+                mapped from this value up to 100%.
+        config TANK_FAILSAFE_MS
+            int "Stop the motors after this long without a drive command (ms)"
+            range 300 5000
+            default 600
+    endmenu
+
+    config TANK_VOLUME
+        int "Sound volume (%)"
+        range 0 100
+        default 80
+
+endmenu
